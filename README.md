@@ -23,6 +23,12 @@ Update with `brew upgrade devzone` or `scoop update devzone`, then run `devzone 
 Each archive is checked against its SHA-256 sum (in the formula, the manifest and the `SHA256SUMS` file of each
 release). The binaries are not yet notarized on macOS nor signed for Windows SmartScreen.
 
+## Publication
+
+Each release published here by devzone's `ci/release.sh --tap` starts `.github/workflows/publish.yml`: it publishes
+the attached npm package on npm (trusted publishing, with provenance) and builds the workspace image
+`ghcr.io/simbienvenuehoulboumi/devzone-workspace` from the package and the attached pod CLI (linux/amd64, arm64).
+
 ## License
 
 devzone is distributed under the GNU General Public License v3.0 (see `LICENSE` in each archive).
