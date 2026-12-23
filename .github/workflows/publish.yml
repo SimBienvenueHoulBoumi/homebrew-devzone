@@ -105,3 +105,17 @@ jobs:
           imageTag: ${{ steps.pkg.outputs.version }},latest
           platform: linux/amd64,linux/arm64
           push: always
+      # devcontainers/ci logs a refused push (skopeo: permission_denied) without
+      # failing its step: the job fails here unless both platforms are on ghcr
+      - name: Image on ghcr
+        env:
+          IMAGE: ghcr.io/simbienvenuehoulboumi/devzone-workspace:${{ steps.pkg.outputs.version }}
+        run: |
+          if ! manifest="$(docker buildx imagetools inspect "$IMAGE" --raw)"; then
+            echo "::error::$IMAGE absent from ghcr: grant this repository Write access to the devzone-workspace package (Package settings, Manage Actions access)"
+            exit 1
+          fi
+          for arch in amd64 arm64; do
+            grep -q "\"architecture\": *\"$arch\"" <<<"$manifest" || { echo "::error::$IMAGE has no linux/$arch image"; exit 1; }
+          done
+          echo "### 🐳 $IMAGE (linux/amd64, linux/arm64)" >>"$GITHUB_STEP_SUMMARY"
