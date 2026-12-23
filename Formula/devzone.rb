@@ -2,7 +2,6 @@
 class Devzone < Formula
   desc "Development workspace in a Kubernetes cluster, ready in one command"
   homepage "https://github.com/SimBienvenueHoulBoumi/homebrew-devzone"
-  version "7.40.0"
   license "GPL-3.0-only"
 
   on_macos do
