@@ -1,0 +1,22 @@
+{
+    "version": "7.40.0",
+    "description": "Development workspace in a Kubernetes cluster, ready in one command",
+    "homepage": "https://github.com/SimBienvenueHoulBoumi/homebrew-devzone",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/SimBienvenueHoulBoumi/homebrew-devzone/releases/download/v7.40.0/devzone-7.40.0-windows-amd64.zip",
+            "hash": "e8bbca462df483760333373bef8fea717f3cad263106e199152ced29d3c7a600",
+            "bin": [["bin\\devzone-windows-amd64.exe", "devzone"]]
+        },
+        "arm64": {
+            "url": "https://github.com/SimBienvenueHoulBoumi/homebrew-devzone/releases/download/v7.40.0/devzone-7.40.0-windows-arm64.zip",
+            "hash": "f7cdd5e0bbe29f224a9580df8cc33f0c72ebf2cb42a91b44718a67f06be6db7a",
+            "bin": [["bin\\devzone-windows-arm64.exe", "devzone"]]
+        }
+    },
+    "extract_dir": "devzone-7.40.0",
+    "checkver": {
+        "github": "https://github.com/SimBienvenueHoulBoumi/homebrew-devzone"
+    }
+}
