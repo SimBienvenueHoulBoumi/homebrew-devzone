@@ -1,6 +1,6 @@
 {
     "version": "7.40.0",
-    "description": "Development workspace in a Kubernetes cluster, ready in one command",
+    "description": "Deploys and configures a complete services ecosystem in one command",
     "homepage": "https://github.com/SimBienvenueHoulBoumi/homebrew-devzone",
     "license": "GPL-3.0-only",
     "architecture": {
